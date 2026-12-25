@@ -1,0 +1,119 @@
+﻿SMART HOME • KẾT NỐI VỚI GIAO DIỆN PYQT5 CỦA BẠN
+
+1. Chép giaodien.py của bạn vào cùng thư mục với main.py.
+   Mã giao diện do bạn tự tạo từ bản SmartHome_CoHinh.ui. Gói này chỉ chứa
+   phần xử lý và tài nguyên để tránh ghi đè giao diện của bạn.
+
+2. Trong VS Code, File > Open Folder, chọn thư mục chứa main.py và giaodien.py.
+   Mở Terminal > New Terminal (PowerShell) và nhập
+       .\CHAY_UNG_DUNG.bat
+   Lần đầu, tệp lệnh tạo .venv và cài các thư viện, cần Internet.
+   Lệnh này chạy main.py trực tiếp, không tạo lại giaodien.py.
+
+   Nếu muốn chạy thủ công bằng Python 3.13 trên máy bạn, dùng hai lệnh
+       py -3.13 -m pip install -r requirements.txt
+       py -3.13 main.py
+
+   Muốn dùng nút Run Python File sau khi chạy bằng .bat, bấm Ctrl+Shift+P,
+   chọn Python: Select Interpreter và chọn .venv\Scripts\python.exe.
+   Mở main.py rồi bấm Run.
+
+2. CÁCH KẾT NỐI
+   Trong main.py, from giaodien import Ui_MainWindow nạp lớp giao diện.
+   self.setupUi(self) tạo các thành phần đã thiết kế trong Qt Designer.
+   self.link_controls() nối nút, thanh trượt, đồ thị với mã xử lý.
+   Ví dụ, trong dieu_khien.py, tín hiệu valueChanged của bulb_slider gọi
+   change_light để thay đổi độ sáng khi kéo thanh trượt.
+
+   Khi sửa file giao diện.ui trong Qt Designer, giữ nguyên objectName của
+   các phần tử mà chương trình sử dụng. Sau khi lưu, bạn có thể tạo lại
+   giaodien.py bằng lệnh này nếu file .ui nằm cùng thư mục và bạn chạy .bat rồi
+       .\.venv\Scripts\pyuic5.exe -x "giao diện.ui" -o giaodien.py
+   Lệnh trên ghi đè giaodien.py. Hãy đặt code xử lý ở các file riêng.
+   Tệp .ui không cần có mặt để chạy khi đã có giaodien.py.
+
+3. KỊCH BẢN DEMO 3 PHÚT
+
+
+
+• Phút 1. Nhấn Dữ liệu mẫu. Kéo độ sáng đèn về 0%, bật lại để kiểm tra
+  mức sáng đã nhớ. Thử quạt 1, 2, 3. Bật máy lạnh và đặt 23 °C.
+  Chọn Fan để thấy nút chỉnh nhiệt độ bị khóa. Mở Nhật ký để xem các lệnh.
+• Phút 2. Chọn ngày 09/12/2026 ở ô Mọi ngày. Bấm nút quay về đầu và Phát lại
+  ở 1×. Mẫu 01:05 vượt ngưỡng thử. Quan sát đường đỏ và ba thẻ bị khóa.
+  Chọn ngày 15/12/2026 rồi nhấn tam giác cảnh báo để tới đợt thứ hai.
+  Nhấn Lịch sử để xem cả ngày, lăn chuột trên đồ thị để phóng to đồng bộ,
+  nhấp đúp để về tỷ lệ ban đầu. Chọn Mọi ngày để bỏ lọc.
+• Phút 3. Nhấn Dữ liệu mẫu để về 19:00 ngày 15/12/2026. Đọc dự báo 20:00
+  rồi nhấn nút bước kế 12 lần, mỗi lần 5 phút, để xem giá trị thực trong CSV.
+  Bấm So sánh AI. Khi huấn luyện xong, xem MAE hoặc xuất bảng CSV.
+
+4. NGUỒN DỮ LIỆU
+
+Trong nhà • Mở CSV. Ngoài trời • CSV hoặc API. Hai nguồn độc lập.
+Hai tệp mẫu trong samples đều là số liệu giả lập, gồm 2.016 mẫu 5 phút
+trong phòng và 1.440 mẫu thời tiết theo giờ. Thiết bị thay đổi trên màn hình,
+không làm thay đổi số liệu CSV và không gửi lệnh đến phần cứng.
+Dùng CSV UTF-8, dấu chấm cho số thập phân. Mốc thiếu múi giờ dùng UTC+7.
+
+    timestamp,temperature,humidity,gas
+    2026-12-09 00:00:00+07:00,26.5,71.8,125
+
+    timestamp,temperature,humidity,wind_speed,weather_code
+    2026-12-15 19:00:00+07:00,28.7,73.6,6.1,2
+
+Các đơn vị lần lượt là °C, %, ppm giả lập và km/h. Mã thời tiết theo WMO.
+Tệp sai cột, trùng mốc, thiếu giá trị hoặc sai giới hạn sẽ bị từ chối.
+Xem tối đa năm dòng trước khi xác nhận. Mẫu gas không được tự điền bằng 0.
+Mốc 300 ppm chỉ để thử logic khóa điều khiển mô phỏng. Ứng dụng không
+thay thế thiết bị cảnh báo khí thực tế.
+
+API dùng Open-Meteo tại TP.HCM, tự cập nhật sau 15 phút. Chọn 7 ngày
+để xem bảng dự báo của nhà cung cấp. Với CSV, bảng tổng hợp tối đa bảy ngày
+đến mốc đang phát. Bấm Hủy khi đang tải để bỏ kết quả đến muộn.
+Khi mất mạng, ứng dụng giữ nguồn hiện có. Mở Nhật ký > Mở bản API đã lưu
+để xem lại lần tải API thành công gần nhất sau khi chuyển sang CSV.
+Nguồn thời tiết và ghi công Open-Meteo • https://open-meteo.com/ (CC BY 4.0).
+
+5. NHẬT KÝ VÀ SQLITE
+
+Nhật ký có ba bảng gồm lệnh và cảnh báo, dự báo của nguồn thời tiết đang
+dùng, các nguồn đã nhập. Lọc theo ngày và bấm Xuất CSV để lưu toàn bộ
+dòng khớp. Giao diện chỉ hiển thị tối đa 500 dòng mới nhất mỗi bảng.
+Mỗi loại nguồn giữ 10 phiên nhập gần nhất và giữ riêng bản API cuối.
+Khi đóng bình thường, ứng dụng nhớ trạng thái thiết bị, ngày và mốc đang xem.
+Cơ sở dữ liệu nằm ở thư mục dữ liệu ứng dụng của tài khoản Windows,
+thường là %LOCALAPPDATA%\SmartHomeDemo\HCMUTE\smarthome_v4.sqlite3.
+Rê chuột lên dòng thông tin dưới bảng Nhật ký để xem đường dẫn chính xác.
+
+6. DỰ BÁO VÀ KIỂM THỬ
+
+Dự báo cục bộ dùng hồi quy tuyến tính cho nhiệt độ và độ ẩm ngoài trời
+sau một giờ. Đặc trưng gồm giá trị hiện tại, độ trễ 1/3/24 giờ, trung bình
+trượt 3/6 giờ và chu kỳ sin/cos. Không dùng số liệu sau giờ phát để dự báo.
+Bảng So sánh AI độc lập với mốc phát, đánh giá trên 80% đầu và 20% cuối
+của toàn bộ nguồn theo thời gian, loại một mốc ở ranh giới. Random Forest
+có 100 cây và random_state=42. MAE thấp hơn nghĩa là sai số nhỏ hơn.
+Khi chưa có đủ 12 cặp kiểm chứng gần nhất, bản API đã cũ hoặc mô hình
+không thắng cách giữ nguyên trên cả hai chỉ số trong tối đa 48 giờ qua,
+gợi ý chỉ dựa vào quy tắc tại chỗ. Ứng dụng không tự bật thiết bị.
+
+Lệnh chạy kiểm thử trong PowerShell, từ thư mục chứa main.py
+    .\.venv\Scripts\python.exe -m unittest -v test_ui test_v4
+
+Bộ kiểm thử dùng cơ sở dữ liệu tạm, bao gồm một lượt mô phỏng mạng chậm
+10 giây. Các bài kiểm thử không cần thiết bị ngoại vi.
+
+7. MÃ NGUỒN
+
+main.py          Màn hình chính, nạp và phát dữ liệu, gợi ý
+controller.py    Nhật ký, phiên làm việc, tác vụ nền, chọn ngày
+dieu_khien.py    Điều khiển ba thiết bị và hình động
+charts.py        Biểu đồ, thu phóng và giảm điểm vẽ
+widgets.py       Logo và thành phần giao diện
+panels.py        Nhật ký, xem trước CSV, bảng dự báo, so sánh mô hình
+storage.py       SQLite và dữ liệu dùng ngoại tuyến
+data.py          Kiểm tra CSV, API và dự báo theo giờ
+ai.py            Tạo đặc trưng, huấn luyện và đánh giá
+test_ui.py       Kiểm tra chức năng nền tảng
+test_v4.py       Kiểm tra các chức năng của V4

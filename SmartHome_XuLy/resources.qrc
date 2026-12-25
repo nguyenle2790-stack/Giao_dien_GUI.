@@ -1,0 +1,29 @@
+<RCC>
+ <qresource prefix="/smart">
+  <file alias="chevron.svg">assets/chevron.svg</file>
+  <file alias="logo.png">assets/designer/logo.png</file>
+  <file alias="journal_btn.png">assets/designer/journal_btn.png</file>
+  <file alias="iconLabel7.png">assets/designer/iconLabel7.png</file>
+  <file alias="open_room.png">assets/designer/open_room.png</file>
+  <file alias="history.png">assets/designer/history.png</file>
+  <file alias="restart.png">assets/designer/restart.png</file>
+  <file alias="play.png">assets/designer/play.png</file>
+  <file alias="step.png">assets/designer/step.png</file>
+  <file alias="open_weather.png">assets/designer/open_weather.png</file>
+  <file alias="api.png">assets/designer/api.png</file>
+  <file alias="jump.png">assets/designer/jump.png</file>
+  <file alias="bulb_switch.png">assets/designer/bulb_switch.png</file>
+  <file alias="fan_switch.png">assets/designer/fan_switch.png</file>
+  <file alias="ac_switch.png">assets/designer/ac_switch.png</file>
+  <file alias="iconLabel43.png">assets/designer/iconLabel43.png</file>
+  <file alias="temperaturePlot.png">assets/designer/temperaturePlot.png</file>
+  <file alias="iconLabel50.png">assets/designer/iconLabel50.png</file>
+  <file alias="humidityPlot.png">assets/designer/humidityPlot.png</file>
+  <file alias="iconLabel57.png">assets/designer/iconLabel57.png</file>
+  <file alias="gasPlot.png">assets/designer/gasPlot.png</file>
+  <file alias="iconLabel63.png">assets/designer/iconLabel63.png</file>
+  <file alias="graph.png">assets/designer/graph.png</file>
+  <file alias="iconLabel69.png">assets/designer/iconLabel69.png</file>
+  <file alias="iconLabel76.png">assets/designer/iconLabel76.png</file>
+ </qresource>
+</RCC>

@@ -1,0 +1,37 @@
+QWidget {font-family:'Inter';font-size:13px;color:#16334f}
+QMainWindow,QScrollArea,QWidget#base {background:#edf3f8;border:none}
+QFrame#card {background:white;border:1px solid #dbe6ef;border-radius:14px}
+QFrame#top {background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #102d4a,stop:0.76 #103956,stop:1 #0c465a)}
+QFrame#ai {background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #122e50,stop:1 #124658);border-radius:15px}
+QPushButton, QComboBox {border-radius:8px;padding:0px 10px; border:1px solid transparent;background:#f0f5f9;color:#36526b;font-size:12px;font-weight:700}
+QPushButton:hover,QComboBox:hover {background:#e5eff5;border:1px solid #bdd1dd}
+QPushButton:pressed {background:#cde5eb}
+QPushButton:focus,QComboBox:focus {border:1px solid #69a6cc}
+QPushButton:checked {background:#dcf4f0;color:#007469}
+QPushButton:disabled {color:#94a6b6;background:#f4f7f9}
+QPushButton:checked:disabled {color:#8499aa;background:#e5edf2}
+QPushButton#primary,QPushButton#choice:checked:enabled {background:#00877e;color:white}
+QPushButton#primary:hover,QPushButton#choice:checked:enabled:hover {background:#006e65}
+QPushButton#primary:disabled {background:#b3c7cc;color:white}
+QPushButton#choice {padding:0 5px;font-size:13px}
+QPushButton#stepper {font-size:17px;min-width:28px;max-width:28px;padding:0}
+QPushButton#logo {padding:0;background:transparent;border-radius:32px;border:none}
+QPushButton#logo:hover {background:#7ce8d6}
+QPushButton#source {background:white;border:1px solid #d2e1eb}
+QPushButton#source:hover {background:#e5f4f3}
+QPushButton#source:checked {color:#007b72;border:1px solid #9ad9d1;background:#e3f7f3}
+QPushButton#mini {font-size:12px;padding:0 7px}
+QSlider::groove:horizontal {height:6px;background:#deebf2;border-radius:3px}
+QSlider::sub-page:horizontal {background:#00877e;border-radius:3px}
+QSlider::handle:horizontal {background:#00877e;border:2px solid white;width:15px;height:15px;margin:-6px 0;border-radius:9px}
+QSlider::handle:horizontal:hover {background:#0ba696}
+QSlider::handle:disabled {background:#97adb6}
+QSlider::sub-page:disabled {background:#97adb6}
+QToolTip {background:#12334e;color:white;border:0;padding:6px}
+QScrollBar:vertical {width:10px;background:#edf3f8}
+QScrollBar::handle:vertical {background:#bdcfda;min-height:40px;border-radius:5px}
+QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical {height:0}
+QComboBox QAbstractItemView {background:white;color:#16334f;selection-background-color:#dcf4f0;selection-color:#007469;outline:none}
+
+QComboBox::drop-down {width:22px;border:none}
+QComboBox::down-arrow {image:url(assets/chevron.svg);width:13px;height:13px}
